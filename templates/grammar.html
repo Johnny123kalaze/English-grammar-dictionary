@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar - American English Grammar Hub</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--light);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--light);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        .grammar-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--secondary);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            color: var(--secondary);
+        }
+        
+        .category-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .category-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .grammar-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+        }
+        
+        .topic-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+        
+        .topic-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .topic-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress {
+            display: flex;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .beginner {
+            background: #e8f6f3;
+            color: #1abc9c;
+        }
+        
+        .intermediate {
+            background: #e8f4fd;
+            color: #3498db;
+        }
+        
+        .advanced {
+            background: #fef9e7;
+            color: #f39c12;
+        }
+        
+        .exercise-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+        
+        .exercise-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .exercise-instructions {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .exercise-question {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        
+        .exercise-options {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background: #f8f9fa;
+        }
+        
+        .option.selected {
+            border-color: var(--secondary);
+            background: #e8f4fd;
+        }
+        
+        .option input {
+            margin-right: 1rem;
+        }
+        
+        .exercise-feedback {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            display: none;
+        }
+        
+        .feedback-correct {
+            background: #e8f6f3;
+            border-left: 4px solid var(--success);
+        }
+        
+        .feedback-incorrect {
+            background: #fdedec;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .grammar-rules {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+        
+        .rule-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .rule-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .rule-title {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .rule-example {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .example-correct {
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        .example-incorrect {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-column ul li a::before {
+            content: '›';
+            margin-right: 8px;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.95rem;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            nav ul li {
+                margin: 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .page-hero p {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">English<span>Hub</span></div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav id="main-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="grammar.html" class="active">Grammar</a></li>
+                        <li><a href="dictionary.html">Dictionary</a></li>
+                        <li><a href="translation.html">Translation</a></li>
+                        <li><a href="exercises.html">Exercises</a></li>
+                        <li><a href="progress.html">My Progress</a></li>
+                        <li><a href="login.html" class="btn">Sign In</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>American English Grammar</h1>
+            <p>Master the rules and structures of American English with our comprehensive grammar lessons and exercises.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Grammar Categories</h2>
+            <div class="grammar-categories">
+                <div class="category-card">
+                    <div class="category-icon">📝</div>
+                    <h3>Parts of Speech</h3>
+                    <p>Learn about nouns, verbs, adjectives, adverbs, pronouns, prepositions, conjunctions, and interjections.</p>
+                    <a href="#" class="btn">Explore Lessons</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">⏰</div>
+                    <h3>Verb Tenses</h3>
+                    <p>Master present, past, and future tenses with simple, continuous, perfect, and perfect continuous forms.</p>
+                    <a href="#" class="btn">Explore Lessons</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔤</div>
+                    <h3>Sentence Structure</h3>
+                    <p>Understand simple, compound, complex, and compound-complex sentences with proper punctuation.</p>
+                    <a href="#" class="btn">Explore Lessons</a>
+                </div>
+            </div>
+            <div class="grammar-categories">
+                <div class="category-card">
+                    <div class="category-icon">❓</div>
+                    <h3>Questions & Negations</h3>
+                    <p>Learn how to form questions, negative statements, and tag questions correctly.</p>
+                    <a href="#" class="btn">Explore Lessons</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔍</div>
+                    <h3>Common Errors</h3>
+                    <p>Identify and correct frequent mistakes made by English learners.</p>
+                    <a href="#" class="btn">Explore Lessons</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💬</div>
+                    <h3>Idioms & Expressions</h3>
+                    <p>Learn common American phrases and expressions used in everyday conversation.</p>
+                    <a href="#" class="btn">Explore Lessons</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #f5f7fa;">
+        <div class="container">
+            <h2 class="section-title">Featured Grammar Topics</h2>
+            <div class="grammar-topics">
+                <div class="topic-card">
+                    <span class="difficulty-badge beginner">Beginner</span>
+                    <h3>Present Simple Tense</h3>
+                    <p>Learn how to use the present simple tense for habits, facts, and general truths.</p>
+                    <div class="progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <span>65%</span>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-top: 1rem;">Continue Learning</a>
+                </div>
+                <div class="topic-card">
+                    <span class="difficulty-badge beginner">Beginner</span>
+                    <h3>Articles: A, An, The</h3>
+                    <p>Master the use of definite and indefinite articles in American English.</p>
+                    <div class="progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%"></div>
+                        </div>
+                        <span>40%</span>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-top: 1rem;">Continue Learning</a>
+                </div>
+                <div class="topic-card">
+                    <span class="difficulty-badge intermediate">Intermediate</span>
+                    <h3>Present Perfect Tense</h3>
+                    <p>Understand when to use present perfect vs. simple past tense.</p>
+                    <div class="progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 20%"></div>
+                        </div>
+                        <span>20%</span>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-top: 1rem;">Continue Learning</a>
+                </div>
+                <div class="topic-card">
+                    <span class="difficulty-badge intermediate">Intermediate</span>
+                    <h3>Conditional Sentences</h3>
+                    <p>Learn about zero, first, second, and third conditionals with examples.</p>
+                    <div class="progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 10%"></div>
+                        </div>
+                        <span>10%</span>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-top: 1rem;">Continue Learning</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Practice Exercise</h2>
+            <div class="exercise-container">
+                <div class="exercise-header">
+                    <h3 class="exercise-title">Present Simple vs. Present Continuous</h3>
+                    <span class="difficulty-badge intermediate">Intermediate</span>
+                </div>
+                
+                <div class="exercise-instructions">
+                    <p>Choose the correct verb form to complete each sentence. Pay attention to time expressions that indicate which tense to use.</p>
+                </div>
+                
+                <div class="exercise-question">
+                    <p><strong>Question 1:</strong> She ________ to the gym every morning.</p>
+                    <div class="exercise-options">
+                        <div class="option" data-correct="false">
+                            <input type="radio" name="q1" id="q1a">
+                            <label for="q1a">is going</label>
+                        </div>
+                        <div class="option" data-correct="true">
+                            <input type="radio" name="q1" id="q1b">
+                            <label for="q1b">goes</label>
+                        </div>
+                        <div class="option" data-correct="false">
+                            <input type="radio" name="q1" id="q1c">
+                            <label for="q1c">go</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-question">
+                    <p><strong>Question 2:</strong> Right now, they ________ dinner at their favorite restaurant.</p>
+                    <div class="exercise-options">
+                        <div class="option" data-correct="false">
+                            <input type="radio" name="q2" id="q2a">
+                            <label for="q2a">eat</label>
+                        </div>
+                        <div class="option" data-correct="true">
+                            <input type="radio" name="q2" id="q2b">
+                            <label for="q2b">are eating</label>
+                        </div>
+                        <div class="option" data-correct="false">
+                            <input type="radio" name="q2" id="q2c">
+                            <label for="q2c">eats</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="check-answers">Check Answers</button>
+                
+                <div class="exercise-feedback feedback-correct" id="correct-feedback">
+                    <h4>Correct! 🎉</h4>
+                    <p>Great job! You understand the difference between present simple and present continuous.</p>
+                    <p><strong>Explanation:</strong> We use present simple for habits and routines, and present continuous for actions happening now.</p>
+                </div>
+                
+                <div class="exercise-feedback feedback-incorrect" id="incorrect-feedback">
+                    <h4>Not quite right</h4>
+                    <p>Some of your answers need correction. Review the explanations below.</p>
+                    <p><strong>Explanation:</strong> We use present simple for habits and routines, and present continuous for actions happening now.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #f0f4f8;">
+        <div class="container">
+            <h2 class="section-title">Essential Grammar Rules</h2>
+            <div class="grammar-rules">
+                <div class="rule-item">
+                    <h3 class="rule-title">Subject-Verb Agreement</h3>
+                    <p>The verb must agree with its subject in number (singular or plural).</p>
+                    <div class="rule-example">
+                        <p><span class="example-correct">Correct:</span> The student studies every day.</p>
+                        <p><span class="example-correct">Correct:</span> The students study every day.</p>
+                        <p><span class="example-incorrect">Incorrect:</span> The student study every day.</p>
+                    </div>
+                </div>
+                
+                <div class="rule-item">
+                    <h3 class="rule-title">Countable and Uncountable Nouns</h3>
+                    <p>Countable nouns have singular and plural forms, while uncountable nouns only have a singular form.</p>
+                    <div class="rule-example">
+                        <p><span class="example-correct">Correct:</span> I need some information. (uncountable)</p>
+                        <p><span class="example-correct">Correct:</span> I have two books. (countable)</p>
+                        <p><span class="example-incorrect">Incorrect:</span> I need some informations.</p>
+                    </div>
+                </div>
+                
+                <div class="rule-item">
+                    <h3 class="rule-title">Using Articles Correctly</h3>
+                    <p>Use "a" before consonant sounds, "an" before vowel sounds, and "the" for specific nouns.</p>
+                    <div class="rule-example">
+                        <p><span class="example-correct">Correct:</span> I saw a dog in the park.</p>
+                        <p><span class="example-correct">Correct:</span> She is an honest person.</p>
+                        <p><span class="example-incorrect">Incorrect:</span> I saw dog in park.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EnglishHub</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="grammar-guide.html">Grammar Guide</a></li>
+                        <li><a href="vocabulary-lists.html">Vocabulary Lists</a></li>
+                        <li><a href="practice-exercises.html">Practice Exercises</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">t</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">yt</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 EnglishHub. All rights reserved. | American English Learning Platform</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('main-nav').classList.toggle('active');
+        });
+
+        // Exercise functionality
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all options in the same question
+                const question = this.closest('.exercise-question');
+                question.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                
+                // Check the radio button
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+            });
+        });
+
+        // Check answers button
+        document.getElementById('check-answers').addEventListener('click', function() {
+            let allCorrect = true;
+            
+            // Check each question
+            document.querySelectorAll('.exercise-question').forEach(question => {
+                const selectedOption = question.querySelector('.option.selected');
+                
+                if (!selectedOption) {
+                    allCorrect = false;
+                    return;
+                }
+                
+                if (selectedOption.getAttribute('data-correct') === 'false') {
+                    allCorrect = false;
+                }
+            });
+            
+            // Show feedback
+            if (allCorrect) {
+                document.getElementById('correct-feedback').style.display = 'block';
+                document.getElementById('incorrect-feedback').style.display = 'none';
+            } else {
+                document.getElementById('correct-feedback').style.display = 'none';
+                document.getElementById('incorrect-feedback').style.display = 'block';
+            }
+        });
+
+        // Animate progress bars on scroll
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        }
+
+        // Initialize progress bars after page load
+        window.addEventListener('load', animateProgressBars);
+    </script>
+</body>
+</html>

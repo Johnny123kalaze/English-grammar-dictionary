@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercises - American English Grammar Hub</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--light);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--light);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        .exercise-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--secondary);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            color: var(--secondary);
+        }
+        
+        .category-card h3 {
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .category-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .exercise-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .exercise-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .exercise-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .beginner {
+            background: #e8f6f3;
+            color: #1abc9c;
+        }
+        
+        .intermediate {
+            background: #e8f4fd;
+            color: #3498db;
+        }
+        
+        .advanced {
+            background: #fef9e7;
+            color: #f39c12;
+        }
+        
+        .exercise-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .exercise-instructions {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .exercise-content {
+            margin-bottom: 2rem;
+        }
+        
+        .exercise-question {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        
+        .question-text {
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .exercise-options {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background: #f8f9fa;
+        }
+        
+        .option.selected {
+            border-color: var(--secondary);
+            background: #e8f4fd;
+        }
+        
+        .option.correct {
+            border-color: var(--success);
+            background: #e8f6f3;
+        }
+        
+        .option.incorrect {
+            border-color: var(--accent);
+            background: #fdedec;
+        }
+        
+        .option input {
+            margin-right: 1rem;
+        }
+        
+        .exercise-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .exercise-feedback {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            display: none;
+        }
+        
+        .feedback-correct {
+            background: #e8f6f3;
+            border-left: 4px solid var(--success);
+        }
+        
+        .feedback-incorrect {
+            background: #fdedec;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .exercise-results {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+            text-align: center;
+            display: none;
+        }
+        
+        .results-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .score-display {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .score-message {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .results-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .result-stat {
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+        }
+        
+        .exercise-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .type-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        
+        .type-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            color: var(--secondary);
+        }
+        
+        .type-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .type-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-column ul li a::before {
+            content: '›';
+            margin-right: 8px;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.95rem;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            nav ul li {
+                margin: 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .page-hero p {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .exercise-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .exercise-meta {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">English<span>Hub</span></div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav id="main-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="grammar.html">Grammar</a></li>
+                        <li><a href="dictionary.html">Dictionary</a></li>
+                        <li><a href="translation.html">Translation</a></li>
+                        <li><a href="exercises.html" class="active">Exercises</a></li>
+                        <li><a href="progress.html">My Progress</a></li>
+                        <li><a href="login.html" class="btn">Sign In</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Practice Exercises</h1>
+            <p>Test your English skills with interactive exercises, quizzes, and challenges tailored to your level.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Exercise Categories</h2>
+            <div class="exercise-categories">
+                <div class="category-card">
+                    <div class="category-icon">📝</div>
+                    <h3>Grammar Exercises</h3>
+                    <p>Practice verb tenses, sentence structure, prepositions, and other grammar concepts with interactive quizzes.</p>
+                    <a href="#grammar-exercises" class="btn">Start Practicing</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔤</div>
+                    <h3>Vocabulary Builder</h3>
+                    <p>Expand your vocabulary with word matching, fill-in-the-blanks, and context-based exercises.</p>
+                    <a href="#vocabulary-exercises" class="btn">Start Practicing</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎧</div>
+                    <h3>Listening Comprehension</h3>
+                    <p>Improve your listening skills with audio exercises and comprehension questions.</p>
+                    <a href="#listening-exercises" class="btn">Start Practicing</a>
+                </div>
+            </div>
+            <div class="exercise-categories">
+                <div class="category-card">
+                    <div class="category-icon">✍️</div>
+                    <h3>Writing Practice</h3>
+                    <p>Enhance your writing skills with prompts, error correction, and composition exercises.</p>
+                    <a href="#writing-exercises" class="btn">Start Practicing</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💬</div>
+                    <h3>Speaking Drills</h3>
+                    <p>Practice pronunciation, conversation, and speaking fluency with interactive exercises.</p>
+                    <a href="#speaking-exercises" class="btn">Start Practicing</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📚</div>
+                    <h3>Reading Comprehension</h3>
+                    <p>Improve reading skills with passages, questions, and vocabulary in context exercises.</p>
+                    <a href="#reading-exercises" class="btn">Start Practicing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="grammar-exercises" class="section" style="background: #f5f7fa;">
+        <div class="container">
+            <h2 class="section-title">Grammar Exercises</h2>
+            <div class="exercise-container">
+                <div class="exercise-header">
+                    <h3 class="exercise-title">Verb Tenses Quiz</h3>
+                    <div class="exercise-meta">
+                        <span class="difficulty-badge intermediate">Intermediate</span>
+                        <span>10 questions</span>
+                    </div>
+                </div>
+                
+                <div class="exercise-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quiz-progress" style="width: 0%"></div>
+                    </div>
+                    <span id="progress-text">0/10</span>
+                </div>
+                
+                <div class="exercise-instructions">
+                    <p>Choose the correct verb form to complete each sentence. Pay attention to time expressions that indicate which tense to use.</p>
+                </div>
+                
+                <div class="exercise-content" id="quiz-content">
+                    <!-- Quiz questions will be inserted here by JavaScript -->
+                </div>
+                
+                <div class="exercise-actions">
+                    <button class="btn btn-primary" id="check-answers">Check Answers</button>
+                    <button class="btn btn-outline" id="reset-quiz">Reset Quiz</button>
+                </div>
+                
+                <div class="exercise-feedback feedback-correct" id="correct-feedback">
+                    <h4>Correct! 🎉</h4>
+                    <p>Great job! You've selected the right answer.</p>
+                </div>
+                
+                <div class="exercise-feedback feedback-incorrect" id="incorrect-feedback">
+                    <h4>Not quite right</h4>
+                    <p id="incorrect-explanation">Review the correct answer and explanation below.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Exercise Results</h2>
+            <div class="exercise-results" id="quiz-results">
+                <h3 class="results-title">Quiz Completed!</h3>
+                <div class="score-display" id="final-score">0%</div>
+                <p class="score-message" id="score-message">Keep practicing to improve your score!</p>
+                
+                <div class="results-details">
+                    <div class="result-stat">
+                        <div class="stat-value" id="correct-answers">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="stat-value" id="incorrect-answers">0</div>
+                        <div class="stat-label">Incorrect Answers</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="stat-value" id="completion-time">0s</div>
+                        <div class="stat-label">Completion Time</div>
+                    </div>
+                </div>
+                
+                <div class="exercise-actions">
+                    <button class="btn btn-primary" id="retry-quiz">Try Again</button>
+                    <button class="btn btn-outline" id="new-quiz">New Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #f0f4f8;">
+        <div class="container">
+            <h2 class="section-title">More Exercise Types</h2>
+            <div class="exercise-types">
+                <div class="type-card">
+                    <div class="type-icon">🔍</div>
+                    <h3>Error Correction</h3>
+                    <p>Identify and correct mistakes in sentences to improve your grammar accuracy.</p>
+                    <a href="#" class="btn btn-outline">Try Now</a>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">🔄</div>
+                    <h3>Sentence Transformation</h3>
+                    <p>Rewrite sentences using different grammatical structures while maintaining the same meaning.</p>
+                    <a href="#" class="btn btn-outline">Try Now</a>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">📝</div>
+                    <h3>Fill in the Blanks</h3>
+                    <p>Complete sentences with the correct words based on context and grammar rules.</p>
+                    <a href="#" class="btn btn-outline">Try Now</a>
+                </div>
+                <div class="type-card">
+                    <div class="type-icon">🔀</div>
+                    <h3>Word Order</h3>
+                    <p>Arrange words in the correct order to form proper English sentences.</p>
+                    <a href="#" class="btn btn-outline">Try Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EnglishHub</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="grammar-guide.html">Grammar Guide</a></li>
+                        <li><a href="vocabulary-lists.html">Vocabulary Lists</a></li>
+                        <li><a href="practice-exercises.html">Practice Exercises</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">t</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">yt</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 EnglishHub. All rights reserved. | American English Learning Platform</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('main-nav').classList.toggle('active');
+        });
+
+        // Quiz data
+        const quizQuestions = [
+            {
+                question: "She ________ to the gym every morning.",
+                options: [
+                    { text: "is going", correct: false },
+                    { text: "goes", correct: true },
+                    { text: "go", correct: false },
+                    { text: "has gone", correct: false }
+                ],
+                explanation: "We use the present simple for habits and routines."
+            },
+            {
+                question: "Right now, they ________ dinner at their favorite restaurant.",
+                options: [
+                    { text: "eat", correct: false },
+                    { text: "are eating", correct: true },
+                    { text: "eats", correct: false },
+                    { text: "have eaten", correct: false }
+                ],
+                explanation: "We use the present continuous for actions happening now."
+            },
+            {
+                question: "I ________ my homework when the phone rang.",
+                options: [
+                    { text: "did", correct: false },
+                    { text: "was doing", correct: true },
+                    { text: "have done", correct: false },
+                    { text: "am doing", correct: false }
+                ],
+                explanation: "We use the past continuous for actions in progress when another action happened."
+            },
+            {
+                question: "By next year, I ________ English for five years.",
+                options: [
+                    { text: "will study", correct: false },
+                    { text: "will have studied", correct: true },
+                    { text: "will be studying", correct: false },
+                    { text: "study", correct: false }
+                ],
+                explanation: "We use the future perfect for actions that will be completed before a specific time in the future."
+            },
+            {
+                question: "If I ________ you, I would take that job.",
+                options: [
+                    { text: "am", correct: false },
+                    { text: "was", correct: false },
+                    { text: "were", correct: true },
+                    { text: "have been", correct: false }
+                ],
+                explanation: "We use 'were' for all subjects in the second conditional."
+            },
+            {
+                question: "She ________ in London since 2015.",
+                options: [
+                    { text: "lives", correct: false },
+                    { text: "is living", correct: false },
+                    { text: "has lived", correct: true },
+                    { text: "lived", correct: false }
+                ],
+                explanation: "We use the present perfect with 'since' to talk about actions that started in the past and continue to the present."
+            },
+            {
+                question: "By the time we arrived, the movie ________.",
+                options: [
+                    { text: "starts", correct: false },
+                    { text: "has started", correct: false },
+                    { text: "had started", correct: true },
+                    { text: "was starting", correct: false }
+                ],
+                explanation: "We use the past perfect for actions that happened before another past action."
+            },
+            {
+                question: "He ________ to the store when I saw him.",
+                options: [
+                    { text: "was going", correct: true },
+                    { text: "went", correct: false },
+                    { text: "has gone", correct: false },
+                    { text: "goes", correct: false }
+                ],
+                explanation: "We use the past continuous for actions in progress at a specific time in the past."
+            },
+            {
+                question: "They ________ each other for ten years.",
+                options: [
+                    { text: "know", correct: false },
+                    { text: "have known", correct: true },
+                    { text: "are knowing", correct: false },
+                    { text: "knows", correct: false }
+                ],
+                explanation: "We use the present perfect with 'for' to talk about actions that started in the past and continue to the present."
+            },
+            {
+                question: "I wish I ________ more time to study.",
+                options: [
+                    { text: "have", correct: false },
+                    { text: "had", correct: true },
+                    { text: "will have", correct: false },
+                    { text: "am having", correct: false }
+                ],
+                explanation: "We use the past simple after 'wish' to talk about present regrets."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = Array(quizQuestions.length).fill(null);
+        let quizStarted = false;
+        let startTime;
+
+        // Initialize the quiz
+        function initializeQuiz() {
+            const quizContent = document.getElementById('quiz-content');
+            quizContent.innerHTML = '';
+            
+            // Create question element
+            const questionElement = document.createElement('div');
+            questionElement.className = 'exercise-question';
+            questionElement.innerHTML = `
+                <div class="question-text">${quizQuestions[currentQuestion].question}</div>
+                <div class="exercise-options" id="options-container"></div>
+            `;
+            
+            quizContent.appendChild(questionElement);
+            
+            // Create options
+            const optionsContainer = document.getElementById('options-container');
+            quizQuestions[currentQuestion].options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.innerHTML = `
+                    <input type="radio" name="quiz-option" id="option-${index}" ${userAnswers[currentQuestion] === index ? 'checked' : ''}>
+                    <label for="option-${index}">${option.text}</label>
+                `;
+                
+                optionElement.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Check the radio button
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                    
+                    // Store the answer
+                    userAnswers[currentQuestion] = index;
+                    
+                    // Update progress
+                    updateProgress();
+                });
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Update progress
+            updateProgress();
+            
+            // Hide feedback
+            document.getElementById('correct-feedback').style.display = 'none';
+            document.getElementById('incorrect-feedback').style.display = 'none';
+            
+            // Start timer on first question
+            if (!quizStarted) {
+                quizStarted = true;
+                startTime = new Date();
+            }
+        }
+
+        // Update progress bar and text
+        function updateProgress() {
+            const answeredCount = userAnswers.filter(answer => answer !== null).length;
+            const progressPercent = (answeredCount / quizQuestions.length) * 100;
+            
+            document.getElementById('quiz-progress').style.width = `${progressPercent}%`;
+            document.getElementById('progress-text').textContent = `${answeredCount}/${quizQuestions.length}`;
+        }
+
+        // Check answers button
+        document.getElementById('check-answers').addEventListener('click', function() {
+            if (userAnswers[currentQuestion] === null) {
+                alert('Please select an answer before checking.');
+                return;
+            }
+            
+            const isCorrect = quizQuestions[currentQuestion].options[userAnswers[currentQuestion]].correct;
+            
+            if (isCorrect) {
+                document.getElementById('correct-feedback').style.display = 'block';
+                document.getElementById('incorrect-feedback').style.display = 'none';
+            } else {
+                document.getElementById('correct-feedback').style.display = 'none';
+                document.getElementById('incorrect-feedback').style.display = 'block';
+                document.getElementById('incorrect-explanation').textContent = quizQuestions[currentQuestion].explanation;
+            }
+            
+            // Show correct answer
+            document.querySelectorAll('.option').forEach((option, index) => {
+                if (quizQuestions[currentQuestion].options[index].correct) {
+                    option.classList.add('correct');
+                } else if (index === userAnswers[currentQuestion]) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            // Move to next question or show results
+            setTimeout(() => {
+                if (currentQuestion < quizQuestions.length - 1) {
+                    currentQuestion++;
+                    initializeQuiz();
+                } else {
+                    showResults();
+                }
+            }, 2000);
+        });
+
+        // Show quiz results
+        function showResults() {
+            const correctCount = userAnswers.reduce((count, answer, index) => {
+                return count + (quizQuestions[index].options[answer]?.correct ? 1 : 0);
+            }, 0);
+            
+            const score = (correctCount / quizQuestions.length) * 100;
+            const endTime = new Date();
+            const timeTaken = Math.round((endTime - startTime) / 1000);
+            
+            document.getElementById('final-score').textContent = `${score.toFixed(0)}%`;
+            document.getElementById('correct-answers').textContent = correctCount;
+            document.getElementById('incorrect-answers').textContent = quizQuestions.length - correctCount;
+            document.getElementById('completion-time').textContent = `${timeTaken}s`;
+            
+            // Set score message
+            let message = "Keep practicing to improve your score!";
+            if (score >= 90) {
+                message = "Excellent work! You've mastered this topic!";
+            } else if (score >= 70) {
+                message = "Good job! You have a solid understanding.";
+            } else if (score >= 50) {
+                message = "Not bad! Review the material and try again.";
+            } else {
+                message = "Keep studying and try again. You'll improve!";
+            }
+            document.getElementById('score-message').textContent = message;
+            
+            // Hide quiz and show results
+            document.querySelector('.exercise-container').style.display = 'none';
+            document.getElementById('quiz-results').style.display = 'block';
+        }
+
+        // Reset quiz
+        document.getElementById('reset-quiz').addEventListener('click', function() {
+            currentQuestion = 0;
+            userAnswers = Array(quizQuestions.length).fill(null);
+            quizStarted = false;
+            initializeQuiz();
+        });
+
+        // Retry quiz
+        document.getElementById('retry-quiz').addEventListener('click', function() {
+            currentQuestion = 0;
+            userAnswers = Array(quizQuestions.length).fill(null);
+            quizStarted = false;
+            document.querySelector('.exercise-container').style.display = 'block';
+            document.getElementById('quiz-results').style.display = 'none';
+            initializeQuiz();
+        });
+
+        // New quiz
+        document.getElementById('new-quiz').addEventListener('click', function() {
+            // In a real app, this would load a different quiz
+            alert('New quiz feature would load a different set of questions. For now, try the retry button.');
+        });
+
+        // Initialize the quiz when page loads
+        window.addEventListener('load', initializeQuiz);
+    </script>
+</body>
+</html>
